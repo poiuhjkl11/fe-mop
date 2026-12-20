@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { PositionPicker } from "@/components/position-picker";
 import { TechStackPicker } from "@/components/tech-stack-picker";
 import { ErrorText, inputClass, labelClass, primaryButtonClass } from "@/components/ui";
 import { api, errorMessage } from "@/lib/api";
@@ -161,24 +162,12 @@ export function ProfileForm({ initial, submitLabel, onSaved, secondary }: Profil
             ({positionIds.length}/{POSITIONS_MAX})
           </span>
         </legend>
-        <div className="flex flex-wrap gap-2">
-          {positionOptions.map((p) => {
-            const selected = positionIds.includes(p.id);
-            return (
-              <button
-                type="button"
-                key={p.id}
-                onClick={() => setPositionIds(toggle(positionIds, p.id, POSITIONS_MAX))}
-                aria-pressed={selected}
-                className={`rounded-full border px-3 py-1 text-sm transition ${
-                  selected ? "border-indigo-600 bg-indigo-600 text-white" : "border-slate-300 bg-white text-slate-700 hover:border-indigo-400"
-                }`}
-              >
-                {p.name}
-              </button>
-            );
-          })}
-        </div>
+        <PositionPicker
+          options={positionOptions}
+          selectedIds={positionIds}
+          max={POSITIONS_MAX}
+          onToggle={(id) => setPositionIds(toggle(positionIds, id, POSITIONS_MAX))}
+        />
       </fieldset>
 
       <fieldset>

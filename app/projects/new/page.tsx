@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { RequireLogin } from "@/components/require-login";
 import { RequireProfile } from "@/components/require-profile";
+import { PositionPicker } from "@/components/position-picker";
 import { TechStackPicker } from "@/components/tech-stack-picker";
 import { ErrorText, cardClass, inputClass, labelClass, primaryButtonClass, secondaryButtonClass } from "@/components/ui";
 import { api, errorMessage } from "@/lib/api";
@@ -157,22 +158,12 @@ function NewProjectForm() {
           {positionOptions.length === 0 ? (
             <p className="text-sm text-slate-400">등록된 포지션이 없어요 (관리자가 추가해야 해요)</p>
           ) : (
-            <div className="flex flex-wrap gap-2">
-              {positionOptions.map((p) => {
-                const selected = positions.some((x) => x.positionId === p.id);
-                return (
-                  <button
-                    type="button"
-                    key={p.id}
-                    onClick={() => togglePosition(p.id)}
-                    aria-pressed={selected}
-                    className={`rounded-full border px-3 py-1 text-sm transition ${selected ? "border-indigo-600 bg-indigo-600 text-white" : "border-slate-300 bg-white text-slate-700 hover:border-indigo-400"}`}
-                  >
-                    {p.name}
-                  </button>
-                );
-              })}
-            </div>
+            <PositionPicker
+              options={positionOptions}
+              selectedIds={positions.map((p) => p.positionId)}
+              max={MAX_POSITIONS}
+              onToggle={togglePosition}
+            />
           )}
           {positions.length > 0 && (
             <ul className="mt-3 divide-y divide-slate-100 rounded-lg border border-slate-200">
